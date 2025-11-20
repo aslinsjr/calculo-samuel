@@ -1,0 +1,248 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+    background-color: #2c3e50;
+    touch-action: none;
+    /* Previne zoom no celular */
+}
+
+#gameCanvas {
+    display: block;
+    background-color: #5D6D7E;
+    /* Cor do asfalto */
+}
+
+/* Interface do Usuário (HUD) */
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.hud-panel {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px 20px;
+    border-radius: 15px;
+    border: 3px solid #2980b9;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    font-size: 20px;
+    font-weight: bold;
+    color: #2c3e50;
+    display: flex;
+    gap: 20px;
+}
+
+.hud-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Botão de Cura REMOVIDO */
+
+/* Modal de Matemática */
+#math-modal {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+    z-index: 100;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 5px solid #f1c40f;
+    max-width: 90%;
+    width: 400px;
+    animation: popIn 0.3s ease;
+}
+
+/* Estilo especial para modal de perigo */
+.modal-content.danger {
+    border-color: #c0392b;
+    box-shadow: 0 0 20px #c0392b;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.5);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.modal-title {
+    font-size: 24px;
+    color: #e67e22;
+    margin-bottom: 15px;
+}
+
+.danger .modal-title {
+    color: #c0392b;
+}
+
+.math-problem {
+    font-size: 32px;
+    margin: 20px 0;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+input[type="number"] {
+    font-size: 24px;
+    padding: 10px;
+    width: 100px;
+    text-align: center;
+    border: 2px solid #bdc3c7;
+    border-radius: 10px;
+}
+
+.confirm-btn {
+    background-color: #e67e22;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 15px;
+    box-shadow: 0 3px 0 #d35400;
+}
+
+.confirm-btn:hover {
+    background-color: #d35400;
+}
+
+.danger .confirm-btn {
+    background-color: #c0392b;
+    box-shadow: 0 3px 0 #922b21;
+}
+
+.danger .confirm-btn:hover {
+    background-color: #922b21;
+}
+
+#feedback-msg {
+    height: 20px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* Tela de Game Over */
+#game-over-screen {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(192, 57, 43, 0.9);
+    color: white;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 200;
+}
+
+.restart-btn {
+    background: white;
+    color: #c0392b;
+    padding: 15px 30px;
+    font-size: 24px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* TELA DE START */
+#start-screen {
+    display: flex;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(44, 62, 80, 0.5);
+    color: white;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 3;
+    backdrop-filter: blur(0.5rem);
+}
+
+.start-content {
+    color: #2c3e50;
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 8px solid #3498db;
+    max-width: 320px;
+    width: 90%;
+    height: 80dvh;
+    background-image: url(./capa.webp);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.start-btn {
+    background: #27ae60;
+    color: white;
+    padding: 20px 50px;
+    font-size: 28px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 6px 0 #1e8449;
+    transition: transform 0.1s;
+    text-transform: uppercase;
+    position: absolute;
+    bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70%;
+}
+
+.start-btn:hover {
+    background: #2ecc71;
+}
+
+.start-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #1e8449;
+}
+
+.game-title {
+    font-size: 36px;
+    color: #2980b9;
+    margin: 0 0 20px 0;
+    text-transform: uppercase;
+}

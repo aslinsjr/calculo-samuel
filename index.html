@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cidade Matemática: O Herói</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="ui-layer">
+        <div class="hud-panel">
+            <div class="hud-item">❤️ <span id="health-display">100/100</span></div>
+            <div class="hud-item">💰 <span id="gold-display">0</span></div>
+        </div>
+    </div>
+
+    <!-- TELA DE START -->
+    <div id="start-screen">
+        <div class="start-content">
+            <button class="start-btn" onclick="startGame()">START ▶</button>
+        </div>
+    </div>
+
+    <!-- Modal de Matemática -->
+    <div id="math-modal">
+        <div class="modal-content" id="modal-box">
+            <h2 class="modal-title" id="modal-title-text">Desafio Matemático!</h2>
+            <p id="modal-desc">Some a moeda ao seu saldo:</p>
+            <div class="math-problem" id="math-question">10 + 5 = ?</div>
+            <input type="number" id="math-answer" placeholder="?" inputmode="numeric">
+            <br>
+            <div id="feedback-msg"></div>
+            <button class="confirm-btn" onclick="checkAnswer()">Responder</button>
+        </div>
+    </div>
+
+    <!-- Game Over -->
+    <div id="game-over-screen">
+        <h1>GAME OVER</h1>
+        <p id="game-over-reason">Os zumbis te pegaram!</p>
+        <button class="restart-btn" onclick="location.reload()">Tentar Novamente</button>
+    </div>
+</body>
+</html>
